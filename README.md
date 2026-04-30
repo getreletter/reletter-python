@@ -1,15 +1,15 @@
 # reletter-python
 
-Official Python client for the [Reletter](https://reletter.com) newsletter API. Search 6M+ email newsletters, fetch metadata and contacts, pull issue text, and build alerts and pipelines.
+Official Python client for the [Reletter](https://reletter.com) newsletter API. Search 6M+ email newsletters across **Substack**, **LinkedIn**, **Ghost**, and more. Fetch metadata and contacts, pull issue text, and build alerts and pipelines.
 
 Thin, typed wrapper around the [Reletter HTTP API](https://reletter.com/developers). Ships with a [`reletter` CLI](#command-line) for shell scripts and AI coding agents. If you want Reletter inside an AI assistant via Model Context Protocol, use the [Reletter MCP Server](https://github.com/reletter/reletter-mcp).
 
 ## What you can build with it
 
-- Enrich a CRM with newsletter metadata, subscriber estimates, and contacts
+- Enrich a CRM with newsletter metadata, subscriber numbers, and contacts
 - Filter newsletters by audience size, topic, or platform, then pull verified contact emails in one pass (good for guest pitching and sponsorship outreach)
 - Monitor brand mentions by polling `search.issues` with a rolling `threshold`
-- Pull subscriber estimates, engagement, language, country, and rankings for any newsletter
+- Pull subscriber numbers, engagement, language, country, and rankings for any newsletter
 - Grab daily Substack / LinkedIn / Reletter chart data
 - Feed full newsletter issue text into your own LLM pipeline
 - Power a newsletter discovery app: search, autocomplete, similar newsletters
