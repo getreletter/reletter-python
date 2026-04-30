@@ -32,7 +32,7 @@ Python 3.8+.
 export RELETTER_API_KEY=your_api_key
 
 # Look up a publication
-reletter publications get doomberg | jq '.publication.title'
+reletter publications get doomberg | jq '.publication.name'
 
 # Search with Stripe-style filters
 reletter search publications \
@@ -61,7 +61,7 @@ client = Reletter(api_key="your_api_key")
 
 # Look up a publication by its Reletter slug
 publication = client.publications.get("doomberg")
-print(publication["publication"]["title"], publication["publication"]["subscribers"])
+print(publication["publication"]["name"], publication["publication"]["subscribers"])
 
 # Search for newsletters with filters
 results = client.search.publications(
@@ -70,7 +70,7 @@ results = client.search.publications(
     per_page=25,
 )
 for p in results["publications"]:
-    print(p["id"], p["title"])
+    print(p["id"], p["name"])
 
 # Auto-paginate
 for p in client.search.iter_publications(query="climate", limit=200):
