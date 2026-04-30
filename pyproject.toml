@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reletter"
+dynamic = ["version"]
+description = "Official Python client for the Reletter newsletter API."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "Reletter", email = "support@reletter.com" }]
+keywords = [
+    "reletter",
+    "newsletter",
+    "newsletters",
+    "substack",
+    "linkedin-newsletter",
+    "ghost",
+    "api",
+    "search",
+    "contacts",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.24,<1",
+    "typer>=0.12",
+]
+
+[project.scripts]
+reletter = "reletter._cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4",
+    "respx>=0.20",
+    "mypy>=1.5",
+    "ruff>=0.5",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://reletter.com"
+Documentation = "https://reletter.com/developers"
+Repository = "https://github.com/getreletter/reletter-python"
+Issues = "https://github.com/getreletter/reletter-python/issues"
+
+[tool.hatch.version]
+path = "src/reletter/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/reletter",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reletter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_unused_ignores = true
