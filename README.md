@@ -6,9 +6,10 @@ Thin, typed wrapper around the [Reletter HTTP API](https://reletter.com/develope
 
 ## What you can build with it
 
+- Find newsletters to contact about getting your product, tool, or book featured — filter by audience size, topic, or platform, then pull verified contact emails in one pass
+- Build sponsorship, cross-promotion, and PR target lists, then export contacts to your CRM
 - Enrich a CRM with newsletter metadata, subscriber numbers, and contacts
-- Filter newsletters by audience size, topic, or platform, then pull verified contact emails in one pass (good for guest pitching and sponsorship outreach)
-- Monitor brand mentions by polling `search.issues` with a rolling `threshold`
+- Monitor brand or keyword mentions by polling `search.issues` with a rolling `threshold`
 - Pull subscriber numbers, engagement, language, country, and rankings for any newsletter
 - Grab daily Substack / LinkedIn / Reletter chart data
 - Feed full newsletter issue text into your own LLM pipeline
