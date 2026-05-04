@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, AsyncIterator, Iterator
+from typing import Any, AsyncIterator, Iterator, Literal
 
 from .._base_client import AsyncBaseClient, BaseClient
 from ..filters import FilterSpec, encode_filters
 from ..pagination import aiter_pages, iter_pages
 
-SearchMode = str  # "topics" | "titles" | "authors"
-AutocompleteMode = str  # "topics" | "titles" | "authors" | "issues"
+SearchMode = Literal["topics", "titles", "authors"]
+AutocompleteMode = Literal["topics", "titles", "authors", "issues"]
 
 
 def _publication_params(

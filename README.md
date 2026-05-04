@@ -78,8 +78,8 @@ for p in client.search.iter_publications(query="climate", limit=200):
 
 # Pull contacts
 contacts = client.contacts.get("doomberg")
-for email in contacts["contacts"]["email"]:
-    print(email["address"])
+for c in contacts["contacts"]["email"]:
+    print(c["email"], c["verification_status"])
 ```
 
 The client also picks up `RELETTER_API_KEY` from the environment:
@@ -102,7 +102,7 @@ async def main():
     async with AsyncReletter() as client:
         publication = await client.publications.get("doomberg")
         async for p in client.search.iter_publications(query="ai", limit=100):
-            print(p["title"])
+            print(p["name"])
 
 asyncio.run(main())
 ```

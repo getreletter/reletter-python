@@ -16,6 +16,8 @@ from typing import (
     Iterator,
 )
 
+MAX_PAGES = 1000
+
 
 def _should_continue(
     response: dict[str, Any], num_items: int, per_page: int
@@ -50,6 +52,10 @@ def iter_pages(
     page = start_page
     yielded = 0
     while True:
+        if page - start_page >= MAX_PAGES:
+            raise RuntimeError(
+                f"pagination did not terminate after {MAX_PAGES} pages"
+            )
         response = fetch_page(page, per_page)
         items = response.get(items_key) or []
         for item in items:
@@ -74,6 +80,10 @@ async def aiter_pages(
     page = start_page
     yielded = 0
     while True:
+        if page - start_page >= MAX_PAGES:
+            raise RuntimeError(
+                f"pagination did not terminate after {MAX_PAGES} pages"
+            )
         response = await fetch_page(page, per_page)
         items = response.get(items_key) or []
         for item in items:

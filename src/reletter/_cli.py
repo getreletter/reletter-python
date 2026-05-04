@@ -15,7 +15,7 @@ Exit codes:
 
 import json
 import sys
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict, Optional, cast
 
 import typer
 
@@ -27,6 +27,8 @@ from ._exceptions import (
     ReletterError,
 )
 from ._version import __version__
+from .resources.charts import ChartPlatform
+from .resources.search import AutocompleteMode, SearchMode
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -209,7 +211,11 @@ def search_publications(
     parsed = _parse_filters(filters)
     _run(
         lambda c: c.search.publications(
-            query=query, mode=mode, per_page=per_page, page=page, filters=parsed
+            query=query,
+            mode=cast("Optional[SearchMode]", mode),
+            per_page=per_page,
+            page=page,
+            filters=parsed,
         )
     )
 
@@ -254,7 +260,11 @@ def search_autocomplete(
     query: str = typer.Option(..., "--query", "-q"),
 ) -> None:
     """Suggest keywords and matching newsletters for a partial query."""
-    _run(lambda c: c.search.autocomplete(mode=mode, query=query))
+    _run(
+        lambda c: c.search.autocomplete(
+            mode=cast("AutocompleteMode", mode), query=query
+        )
+    )
 
 
 # --- publications --------------------------------------------------------
@@ -277,15 +287,9 @@ def publications_get(
 @issues_app.command("list")
 def issues_list(
     publication_id: str = typer.Option(..., "--publication-id"),
-    per_page: Optional[int] = typer.Option(None, "--per-page"),
-    page: Optional[int] = typer.Option(None, "--page"),
 ) -> None:
-    """Recent issues for a publication."""
-    _run(
-        lambda c: c.issues.list(
-            publication_id=publication_id, per_page=per_page, page=page
-        )
-    )
+    """Up to 100 most recent issues for a publication."""
+    _run(lambda c: c.issues.list(publication_id=publication_id))
 
 
 @issues_app.command("get")
@@ -327,7 +331,9 @@ def charts_rankings(
     Example: reletter charts rankings substack --category top-50
     """
     _run(
-        lambda c: c.charts.rankings(platform, category=category, variant=variant)
+        lambda c: c.charts.rankings(
+            cast("ChartPlatform", platform), category=category, variant=variant
+        )
     )
 
 

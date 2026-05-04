@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from .._base_client import AsyncBaseClient, BaseClient, quote_path
 
-ChartPlatform = str  # "substack" | "linkedin" | "reletter"
+ChartPlatform = Literal["substack", "linkedin", "reletter"]
 
 
 class Charts:
