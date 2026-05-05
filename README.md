@@ -24,6 +24,13 @@ pipx install reletter           # CLI in an isolated venv (recommended for the C
 
 Python 3.8+.
 
+## Getting an API key
+
+Two ways:
+
+1. **Sign up at [reletter.com](https://reletter.com)**, pick a plan, add the API add-on. Key shows up in your account settings. Standard human flow with monthly billing.
+2. **Pay programmatically** ([HTTP 402 / MPP](https://mpp.dev), no signup). For autonomous AI agents that already hold a Stripe Shared Payment Token: hit `POST https://api.reletter.com/api/payments/buy/`, get a 402 challenge, pay with your SPT or with USDC on Tempo, the response carries an API key bound to a freshly-provisioned account. For the current bundle tiers and prices: `GET https://api.reletter.com/api/payments/bundles/`. See https://reletter.com/llms-full.txt for the full flow and credential format.
+
 ## Command line
 
 `pip install reletter` also installs a `reletter` command. Every method on the Python client has a CLI equivalent. Authentication is via `RELETTER_API_KEY` in the environment. Output is JSON on stdout, structured errors on stderr.
