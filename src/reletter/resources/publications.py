@@ -15,7 +15,8 @@ class Publications:
 
     def get(self, publication_id: str) -> dict[str, Any]:
         """Full metadata for a publication: subscribers, engagement, social,
-        contributors, recent issues, rankings.
+        contributors, recent issues, rankings, SEO reach (Google search
+        keywords).
 
         Raises ``BadRequestError`` if the publication ID is unknown — the API
         currently returns 400, not 404, for missing publications.

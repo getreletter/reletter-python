@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from .._base_client import AsyncBaseClient, BaseClient, quote_path
 
-ChartPlatform = Literal["substack", "linkedin", "reletter"]
+ChartPlatform = Literal["substack", "linkedin", "reletter", "kit"]
 
 
 class Charts:

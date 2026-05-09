@@ -1,6 +1,6 @@
 # reletter-python
 
-Official Python client for the [Reletter](https://reletter.com) newsletter API. Search 6M+ email newsletters across **Substack**, **LinkedIn**, **Ghost**, and more. Fetch metadata and contacts, pull issue text, and build alerts and pipelines.
+Official Python client for the [Reletter](https://reletter.com) newsletter API. Search 7M+ email newsletters across **Substack**, **LinkedIn**, **Ghost**, **Beehiiv**, and **Kit**. Fetch metadata and contacts, pull issue text, and build alerts and pipelines.
 
 Thin, typed wrapper around the [Reletter HTTP API](https://reletter.com/developers). Ships with a [`reletter` CLI](#command-line) for shell scripts and AI coding agents. If you want Reletter inside an AI assistant via Model Context Protocol, use the [Reletter MCP Server](https://github.com/reletter/reletter-mcp).
 
@@ -10,8 +10,8 @@ Thin, typed wrapper around the [Reletter HTTP API](https://reletter.com/develope
 - Build sponsorship, cross-promotion, and PR target lists, then export contacts to your CRM
 - Enrich a CRM with newsletter metadata, subscriber numbers, and contacts
 - Monitor brand or keyword mentions by polling `search.issues` with a rolling `threshold`
-- Pull subscriber numbers, engagement, language, country, and rankings for any newsletter
-- Grab daily Substack / LinkedIn / Reletter chart data
+- Pull subscriber numbers, engagement, language, country, rankings, and Google search reach for any newsletter
+- Grab daily Substack / LinkedIn / Kit / Reletter chart data
 - Feed full newsletter issue text into your own LLM pipeline
 - Power a newsletter discovery app: search, autocomplete, similar newsletters
 
@@ -129,7 +129,7 @@ client.search.publications(filters="subscribers:gte:10000,active:is:true")
 client.search.publications(filters=["subscribers:gte:10000", "active:is:true"])
 ```
 
-See https://reletter.com/developers for the available fields and operators.
+See https://reletter.com/developers/search-filters for the full list of fields, operators, and allowed values.
 
 ### Errors
 
