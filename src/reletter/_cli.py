@@ -72,7 +72,7 @@ publications_app = _make_typer("Look up newsletter metadata.")
 issues_app = _make_typer("List and look up newsletter issues.")
 contacts_app = _make_typer("Email and social contacts for newsletters.")
 charts_app = _make_typer("Newsletter chart rankings.")
-common_app = _make_typer("Reference data (languages, stats).")
+common_app = _make_typer("Reference data (languages).")
 account_app = _make_typer("Account quota and usage.")
 
 app.add_typer(search_app, name="search")
@@ -344,12 +344,6 @@ def charts_rankings(
 def common_languages() -> None:
     """List every language."""
     _run(lambda c: c.common.languages())
-
-
-@common_app.command("stats")
-def common_stats() -> None:
-    """Global Reletter index stats."""
-    _run(lambda c: c.common.stats())
 
 
 # --- account -------------------------------------------------------------

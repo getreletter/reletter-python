@@ -56,9 +56,6 @@ class _FakeClient:
             def languages(self_inner):
                 return {"languages": []}
 
-            def stats(self_inner):
-                return {"stats": {}}
-
         class _Account:
             def quota(self_inner):
                 return {"usage": 1, "quota": 10000}
